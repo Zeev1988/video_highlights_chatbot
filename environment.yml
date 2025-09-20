@@ -1,0 +1,16 @@
+name: llm_highlighter
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - libsndfile
+  - openh264
+  - libopencv
+  - pkg-config
+  - postgresql
+  - opencv
+  - pip:
+      - -r requirements.txt
