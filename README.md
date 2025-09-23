@@ -12,19 +12,13 @@
 - Storage: Postgres with pgvector; Save `title`, `description`, `user_text` (prompt text used), `embedding`, `ts_start_ms`, `ts_end_ms`, and `video_id`.
 - Dedup videos: Compute a `content_hash` (SHA-256) for uploaded files and upsert videos by this hash to avoid duplicates.
 
-## Project layout (selected)
+## Tools & libraries
 
-- `processors/`
-  - `video_segmentation.py` – detect video segments (scene ranges) + keyframes
-  - `asr.py` – audio extraction, ASR, per-scene transcript & audio stats
-  - `scene_model.py` – `Scene` dataclass + `build_scenes` convenience
-- `llm/`
-  - `highlighter.py` – per-scene summarization
-  - `chatbot.py` – LLM QA from highlights only
-- `database/`
-  - `models.py`, `repository.py`, `schema.sql` – ORM models, helpers, SQL schema (pgvector)
-- `embeddings/compute.py` – Gemini embeddings (`text-embedding-004`)
-- `app.py` – Streamlit app: upload/process, then chat about a video
+- Video/segmentation: PySceneDetect, OpenCV, ffmpeg/ffmpeg-python
+- ASR & audio: faster-whisper (VAD, word timestamps)
+- LLM: google-generativeai (Gemini 1.5 / text-embedding-004)
+- Storage/ORM: PostgreSQL, pgvector, SQLAlchemy
+- UI: Streamlit
 
 ## How to run
 
